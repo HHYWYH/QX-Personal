@@ -1,0 +1,9 @@
+#!name=John 个人重写
+#!desc=个人 Shadowrocket 重写模块, 当前无启用规则; 加规则时同步 [MITM] hostname, 银行/PayPal/Apple ID 域名永不加入
+#!author=John
+
+[URL Rewrite]
+# 示例 (注释): ^https://example\.com/ads/ - reject
+
+[MITM]
+hostname = %APPEND% example.com
