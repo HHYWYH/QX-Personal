@@ -1,0 +1,7 @@
+# John 个人分流 Shadowrocket 版 - apple (5 条, 2026-12-23)
+# Shadowrocket RULE-SET 以配置行策略为准, 文件内不写策略; 导入顺序见 config/Shadowrocket.conf
+DOMAIN-SUFFIX,apple.com
+DOMAIN-SUFFIX,icloud.com
+DOMAIN-SUFFIX,mzstatic.com
+DOMAIN-SUFFIX,cdn-apple.com
+DOMAIN-SUFFIX,apple-dns.net
