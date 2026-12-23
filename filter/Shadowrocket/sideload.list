@@ -1,0 +1,12 @@
+# John 个人分流 Shadowrocket 版 - sideload (10 条, 2026-12-23)
+# Shadowrocket RULE-SET 以配置行策略为准, 文件内不写策略; 导入顺序见 config/Shadowrocket.conf
+DOMAIN-SUFFIX,sidestore.io
+DOMAIN-SUFFIX,altstore.io
+DOMAIN-SUFFIX,alt.getutm.app
+DOMAIN-SUFFIX,github.com
+DOMAIN-SUFFIX,githubusercontent.com
+DOMAIN-SUFFIX,github.io
+DOMAIN-SUFFIX,githubassets.com
+DOMAIN-SUFFIX,jsdelivr.net
+DOMAIN-SUFFIX,gitlab.com
+DOMAIN-KEYWORD,anisette
