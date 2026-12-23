@@ -1,0 +1,9 @@
+# 永不入库: 节点订阅 / 密钥 / MitM 证书
+*.p12
+*.pem
+*.key
+*subscription*
+*token*
+*secret*
+.env
+quantumultx.conf
