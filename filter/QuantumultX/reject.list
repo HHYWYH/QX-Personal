@@ -1,0 +1,6 @@
+# John QX 拦截规则 (2026-12-23)
+# 用法: [filter_remote] 订阅本文件并 force-policy=reject; 当前无启用规则, snippet 中默认 enabled=false
+# 只放确认过的广告/追踪域名, 一条一行, 例如:
+# host-suffix, ads.example.com, reject
+# host-keyword, adservice, reject
+# 新增前先确认不会误伤登录、支付、验证码和图片 CDN; 误伤时先禁用本订阅再排查
