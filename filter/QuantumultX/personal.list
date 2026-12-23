@@ -1,0 +1,127 @@
+# John 个人分流规则 Quantumult X 版 v3 (2026-12-23)
+# 用法: 在 [filter_remote] 中通过 raw 链接订阅本文件 (见 config/QuantumultX.conf), 不要再粘贴到 [filter_local]
+# final, proxy 保留在本地 [filter_local], 不放进远程文件
+# 策略使用 config/QuantumultX.conf 的策略组名 (侧载下载/AI服务/谷歌服务/支付银行/国外网站/苹果服务/direct)
+# 侧载下载、AI服务、谷歌服务、支付银行默认首选狮城节点, 固定新加坡出口
+# 设计: 白名单模式 —— 局域网与国内直连, 其余全部走代理 (final, proxy), 避免冷门海外域名漏到直连
+# 注意: 若远程规则开了 inserted-resource=true, 远程规则会排到本地规则前面, 需关掉 China/Global 等远程集的插入开关
+
+# ===== 1. 回环与局域网直连 (SideStore 回环 10.7.0.1 绝不能走代理) =====
+ip-cidr, 10.7.0.1/32, direct
+ip-cidr, 127.0.0.0/8, direct
+ip-cidr, 10.0.0.0/8, direct
+ip-cidr, 172.16.0.0/12, direct
+ip-cidr, 192.168.0.0/16, direct
+ip-cidr, 100.64.0.0/10, direct
+ip6-cidr, fe80::/10, direct
+host-suffix, local, direct
+host-suffix, lan, direct
+
+# ===== 2. SideStore / LiveContainer / 应用源下载 (本次 TLS 问题的根源域名) =====
+host-suffix, sidestore.io, 侧载下载
+host-suffix, altstore.io, 侧载下载
+host-suffix, alt.getutm.app, 侧载下载
+host-suffix, github.com, 侧载下载
+host-suffix, githubusercontent.com, 侧载下载
+host-suffix, github.io, 侧载下载
+host-suffix, githubassets.com, 侧载下载
+host-suffix, jsdelivr.net, 侧载下载
+host-suffix, gitlab.com, 侧载下载
+host-keyword, anisette, 侧载下载
+
+# ===== 3. Google / AI (固定新加坡出口, 避免 Antigravity 地区判定跳动) =====
+host-suffix, google.com, 谷歌服务
+host-suffix, googleapis.com, 谷歌服务
+host-suffix, gstatic.com, 谷歌服务
+host-suffix, googleusercontent.com, 谷歌服务
+host-suffix, google.dev, 谷歌服务
+host-suffix, gmail.com, 谷歌服务
+host-suffix, youtube.com, 谷歌服务
+host-suffix, ytimg.com, 谷歌服务
+host-suffix, googlevideo.com, 谷歌服务
+host-suffix, openai.com, AI服务
+host-suffix, chatgpt.com, AI服务
+host-suffix, oaistatic.com, AI服务
+host-suffix, oaiusercontent.com, AI服务
+host-suffix, anthropic.com, AI服务
+host-suffix, claude.ai, AI服务
+
+# ===== 4. 海外社交 / 资讯 =====
+host-suffix, telegram.org, 国外网站
+host-suffix, t.me, 国外网站
+host-suffix, telegra.ph, 国外网站
+host-suffix, reddit.com, 国外网站
+host-suffix, redd.it, 国外网站
+host-suffix, redditmedia.com, 国外网站
+host-suffix, redditstatic.com, 国外网站
+host-suffix, x.com, 国外网站
+host-suffix, twitter.com, 国外网站
+host-suffix, twimg.com, 国外网站
+host-suffix, instagram.com, 国外网站
+host-suffix, facebook.com, 国外网站
+host-suffix, fbcdn.net, 国外网站
+host-suffix, threads.net, 国外网站
+host-suffix, wikipedia.org, 国外网站
+host-suffix, wikimedia.org, 国外网站
+
+# ===== 5. 游戏 =====
+# 原神国服与米游社直连; 国际服 Hoyoverse 走代理
+host-suffix, mihoyo.com, direct
+host-suffix, miyoushe.com, direct
+host-suffix, yuanshen.com, direct
+host-suffix, hoyoverse.com, 国外网站
+host-suffix, hoyolab.com, 国外网站
+# Steam 商店/社区走代理, 内容 CDN 直连更快
+host-suffix, steampowered.com, 国外网站
+host-suffix, steamcommunity.com, 国外网站
+host-suffix, steamstatic.com, direct
+host-suffix, steamcontent.com, direct
+host-suffix, epicgames.com, 国外网站
+
+# ===== 6. 支付与银行 =====
+# PayPal / Wise 固定代理出口, 减少地区跳动触发风控; 如改用大陆 PayPal 可把 paypal 两条改为 direct
+host-suffix, paypal.com, 支付银行
+host-suffix, paypalobjects.com, 支付银行
+host-suffix, wise.com, 支付银行
+# 香港银行直连 (恒生 / 中银香港 / 众安 / 汇立); 若有香港节点组, 可改为该组
+host-suffix, hangseng.com, direct
+host-suffix, bochk.com, direct
+host-suffix, bocgroup.com, direct
+host-suffix, za.group, direct
+host-suffix, welab.co, direct
+host-suffix, hsbc.com.hk, direct
+
+# ===== 7. Apple 直连 (App Store / TestFlight / iCloud 走国内 CDN 更快) =====
+host-suffix, apple.com, 苹果服务
+host-suffix, icloud.com, 苹果服务
+host-suffix, mzstatic.com, 苹果服务
+host-suffix, cdn-apple.com, 苹果服务
+host-suffix, apple-dns.net, 苹果服务
+
+# ===== 8. 国内常用直连 (域名级先行, 不等 GeoIP) =====
+host-suffix, cn, direct
+host-suffix, baidu.com, direct
+host-suffix, qq.com, direct
+host-suffix, tencent.com, direct
+host-suffix, weixin.qq.com, direct
+host-suffix, alipay.com, direct
+host-suffix, taobao.com, direct
+host-suffix, tmall.com, direct
+host-suffix, jd.com, direct
+host-suffix, bilibili.com, direct
+host-suffix, hdslb.com, direct
+host-suffix, zhihu.com, direct
+host-suffix, xiaohongshu.com, direct
+host-suffix, douyin.com, direct
+host-suffix, 163.com, direct
+host-suffix, 126.net, direct
+host-suffix, mi.com, direct
+host-suffix, huawei.com, direct
+host-suffix, cmbchina.com, direct
+host-suffix, icbc.com.cn, direct
+host-suffix, ccb.com, direct
+host-suffix, abchina.com, direct
+host-suffix, bankcomm.com, direct
+
+# ===== 9. 兜底: 国内 IP 直连; 其余由本地 final, proxy 兜底 =====
+geoip, cn, direct
