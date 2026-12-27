@@ -4,7 +4,7 @@ import json, pathlib, re, sys
 root = pathlib.Path(__file__).resolve().parent.parent
 errors = []
 QX_TYPES = {"host","host-suffix","host-keyword","host-wildcard","ip-cidr","ip6-cidr","geoip","user-agent","ip-asn"}
-QX_POLICIES = {"direct","proxy","reject","苹果服务","谷歌服务","AI服务","侧载下载","支付银行","国内媒体","国外媒体","国外网站","黑白名单"}
+QX_POLICIES = {"direct","proxy","reject","苹果服务","苹果AI","谷歌服务","OpenAI","Claude","Gemini","Telegram","Muse","侧载下载","支付银行","国内媒体","国外媒体","国外网站","黑白名单"}
 SR_TYPES = {"DOMAIN","DOMAIN-SUFFIX","DOMAIN-KEYWORD","IP-CIDR","IP-CIDR6","GEOIP","USER-AGENT"}
 
 for f in sorted((root/"filter/QuantumultX").glob("*.list")):
