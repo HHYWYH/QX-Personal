@@ -1,8 +1,8 @@
 # John 个人分流规则 Quantumult X 版 v3 (2026-12-23)
 # 用法: 在 [filter_remote] 中通过 raw 链接订阅本文件 (见 config/QuantumultX.conf), 不要再粘贴到 [filter_local]
 # final, proxy 保留在本地 [filter_local], 不放进远程文件
-# 策略使用 config/QuantumultX.conf 的策略组名 (侧载下载/AI服务/谷歌服务/支付银行/国外网站/苹果服务/direct)
-# 侧载下载、AI服务、谷歌服务、支付银行默认首选狮城节点, 固定新加坡出口
+# 策略使用 config/QuantumultX.conf 的策略组名 (侧载下载/OpenAI/Claude/苹果AI/谷歌服务/支付银行/国外网站/苹果服务/direct)
+# 侧载下载、谷歌服务、支付银行默认首选狮城节点 (OpenAI/Claude 沿用你原有组的节点选择), 固定新加坡出口
 # 设计: 白名单模式 —— 局域网与国内直连, 其余全部走代理 (final, proxy), 避免冷门海外域名漏到直连
 # 注意: 若远程规则开了 inserted-resource=true, 远程规则会排到本地规则前面, 需关掉 China/Global 等远程集的插入开关
 
@@ -39,12 +39,12 @@ host-suffix, gmail.com, 谷歌服务
 host-suffix, youtube.com, 谷歌服务
 host-suffix, ytimg.com, 谷歌服务
 host-suffix, googlevideo.com, 谷歌服务
-host-suffix, openai.com, AI服务
-host-suffix, chatgpt.com, AI服务
-host-suffix, oaistatic.com, AI服务
-host-suffix, oaiusercontent.com, AI服务
-host-suffix, anthropic.com, AI服务
-host-suffix, claude.ai, AI服务
+host-suffix, openai.com, OpenAI
+host-suffix, chatgpt.com, OpenAI
+host-suffix, oaistatic.com, OpenAI
+host-suffix, oaiusercontent.com, OpenAI
+host-suffix, anthropic.com, Claude
+host-suffix, claude.ai, Claude
 
 # ===== 4. 海外社交 / 资讯 =====
 host-suffix, telegram.org, 国外网站
@@ -91,14 +91,38 @@ host-suffix, za.group, direct
 host-suffix, welab.co, direct
 host-suffix, hsbc.com.hk, direct
 
-# ===== 7. Apple 直连 (App Store / TestFlight / iCloud 走国内 CDN 更快) =====
+# ===== 7. Apple Intelligence / PCC (必须排在下方 apple.com 直连之前) =====
+# 中文普通话 Siri 直连, 走海外节点会报错; PCC/盲签名/云端推理走「苹果AI」美区节点
+# 域名集参考 Kianuni/AppleFlow (MIT) 的 Apple-PCC / Siri-Direct, 零 MitM, 切勿对这些域名开重写解密
+host, guzzoni.apple.com, direct
+host-suffix, siri.apple.com, direct
+host, gspe1-ssl.ls.apple.com, 苹果AI
+host, api-siri-prod.apple.com, 苹果AI
+host-suffix, smp-device-content.apple.com, 苹果AI
+host-suffix, issuer.apple.com, 苹果AI
+host-suffix, ropes.apple.com, 苹果AI
+host, mask-api.icloud.com, 苹果AI
+host, mask-api.fe2.apple-dns.net, 苹果AI
+host, mask.icloud.com, 苹果AI
+host, mask-h2.icloud.com, 苹果AI
+host, ss-cleanup-proxy-prod.us-east-1m.app.apple.com, 苹果AI
+host-suffix, app.apple.com, 苹果AI
+host-suffix, apple-relay.apple.com, 苹果AI
+host, apple-relay.mask.apple-dns.net, 苹果AI
+host-suffix, apple-relay.cloudflare.com, 苹果AI
+host, apple-carry-relay.cloudflare.com, 苹果AI
+host-suffix, apple-relay.fastly-edge.com, 苹果AI
+host-suffix, apple-relay.akamaized.net, 苹果AI
+host-suffix, cp4.cloudflare.com, 苹果AI
+
+# ===== 8. Apple 直连 (App Store / TestFlight / iCloud 走国内 CDN 更快) =====
 host-suffix, apple.com, 苹果服务
 host-suffix, icloud.com, 苹果服务
 host-suffix, mzstatic.com, 苹果服务
 host-suffix, cdn-apple.com, 苹果服务
 host-suffix, apple-dns.net, 苹果服务
 
-# ===== 8. 国内常用直连 (域名级先行, 不等 GeoIP) =====
+# ===== 9. 国内常用直连 (域名级先行, 不等 GeoIP) =====
 host-suffix, cn, direct
 host-suffix, baidu.com, direct
 host-suffix, qq.com, direct
@@ -123,5 +147,5 @@ host-suffix, ccb.com, direct
 host-suffix, abchina.com, direct
 host-suffix, bankcomm.com, direct
 
-# ===== 9. 兜底: 国内 IP 直连; 其余由本地 final, proxy 兜底 =====
+# ===== 10. 兜底: 国内 IP 直连; 其余由本地 final, proxy 兜底 =====
 geoip, cn, direct
